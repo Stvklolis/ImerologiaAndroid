@@ -171,21 +171,26 @@ class MainActivity : ComponentActivity() {
         canvas.drawColor(p.background)
         val margin = 28f
         val titlePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = p.text; textSize = 25f; typeface = Typeface.create("sans-serif", Typeface.BOLD) }
-        val smallPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = p.text; textSize = 10f; typeface = Typeface.create("sans-serif", Typeface.BOLD) }
+        val smallPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = p.text
+            textSize = if (landscape) 11f else 9f
+            typeface = Typeface.create("sans-serif", Typeface.BOLD)
+            textAlign = Paint.Align.CENTER
+        }
         val dayPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = p.text; textSize = 13f; typeface = Typeface.create("sans-serif", Typeface.BOLD) }
         val linePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = p.text; style = Paint.Style.STROKE; strokeWidth = 0.8f }
         val fillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
         val monthName = ym.month.getDisplayName(TextStyle.FULL, greek).replaceFirstChar { it.uppercase(greek) }
         canvas.drawText("$monthName ${ym.year}", margin, 48f, titlePaint)
-        val days = listOf("ΔΕΥ", "ΤΡΙ", "ΤΕΤ", "ΠΕΜ", "ΠΑΡ", "ΣΑΒ", "ΚΥΡ")
+        val days = listOf("ΔΕΥΤΕΡΑ", "ΤΡΙΤΗ", "ΤΕΤΑΡΤΗ", "ΠΕΜΠΤΗ", "ΠΑΡΑΣΚΕΥΗ", "ΣΑΒΒΑΤΟ", "ΚΥΡΙΑΚΗ")
         val top = 70f
         val colWidth = (width - 2 * margin) / 7f
-        val headerHeight = 24f
+        val headerHeight = 30f
         days.forEachIndexed { index, label ->
             val x = margin + index * colWidth
             fillPaint.color = if (index >= 5) Color.rgb(255, 247, 204) else p.header
             canvas.drawRect(x, top, x + colWidth, top + headerHeight, fillPaint)
-            canvas.drawText(label, x + 5f, top + 16f, smallPaint)
+            canvas.drawText(label, x + colWidth / 2f, top + 19f, smallPaint)
         }
         val gridTop = top + headerHeight
         val rows = 6
