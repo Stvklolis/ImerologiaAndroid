@@ -183,7 +183,7 @@ class MainActivity : ComponentActivity() {
         val headerHeight = 24f
         days.forEachIndexed { index, label ->
             val x = margin + index * colWidth
-            fillPaint.color = if (index >= 5) p.weekend else p.header
+            fillPaint.color = if (index >= 5) Color.rgb(255, 247, 204) else p.header
             canvas.drawRect(x, top, x + colWidth, top + headerHeight, fillPaint)
             canvas.drawText(label, x + 5f, top + 16f, smallPaint)
         }
@@ -197,7 +197,7 @@ class MainActivity : ComponentActivity() {
                 val x = margin + col * colWidth
                 val y = gridTop + row * cellHeight
                 val day = row * 7 + col - firstOffset + 1
-                fillPaint.color = if (col >= 5) p.weekend else p.background
+                fillPaint.color = if (col >= 5) Color.rgb(255, 247, 204) else p.background
                 canvas.drawRect(x, y, x + colWidth, y + cellHeight, fillPaint)
                 canvas.drawRect(x, y, x + colWidth, y + cellHeight, linePaint)
                 if (day in 1..ym.lengthOfMonth()) {
